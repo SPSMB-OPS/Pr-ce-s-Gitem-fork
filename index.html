@@ -1,6 +1,11 @@
 <h1>Práce s Gitem</h1>
 Ahoj. 
 <h2>1. Základní nastavení</h2>
+
+### `git config`
+
+Nastaví uživatelské jméno a e-mail, které se připojují ke všem commitům. Nastavení je potřeba provést před první prací s Gitem.
+=======
 <h2>2. Zakládání repozitáře a commity</h2>
 ### `git init`
 
@@ -49,13 +54,24 @@ Přidá změny do staging area, tedy připraví je k commitu. Díky staging area
 Syntaxe:
 
 ```bash
-git add soubor
-git add .
+git config --global user.name "Vaše Jméno"
+git config --global user.email "vasemail@example.com"
 ```
 
 Příklad:
 
 ```bash
+
+git config --global user.name "Jan Novák"
+git config --global user.email "jan.novak@example.com"
+```
+
+Upozornění: přepínač `--global` nastaví hodnoty pro všechny repozitáře daného uživatele v počítači.
+
+### `git config --global init.defaultBranch`
+
+Nastaví výchozí název větve u nově inicializovaných repozitářů. Git při `git init` může vypsat hint o výchozí větvi (`master`); hint lze ignorovat.
+=======
 git add index.html
 git add .
 ```
@@ -85,31 +101,12 @@ Zapíše změny ze staging area do historie projektu s krátkou zprávou (commit
 Syntaxe:
 
 ```bash
-git commit -m "zpráva"
+git config --global init.defaultBranch <název>
 ```
 
 Příklad:
 
 ```bash
-git commit -m "Přidání nové funkce pro generování PDF"
+git config --global init.defaultBranch main
 ```
-
-Upozornění: commit message má jasně vystihovat změnu. Dobré příklady: "Oprava chybného zobrazení na mobilních zařízeních", "Optimized loading times". Špatné příklady: "Update", "asdf", "Bugfix", "Finální verze". Příliš rozsáhlý commit je lepší rozdělit na více menších.
-
----
-=======
-Dokument shrnuje příkazy z kurzu Git (Haxagon) a vysvětluje jejich použití. Kurz se zaměřuje na práci v terminálu (Linux) a na GitLab jako vzdálený repozitář.
-
-## Úvod do Gitu
-
-Git je nejpoužívanější verzovací systém na světě. Automaticky sleduje všechny změny v projektu (přidání, úpravy i smazání souborů), uchovává historii včetně autora a času a umožňuje vrátit se k libovolné předchozí verzi. Nahrazuje ruční zálohování typu `projekt_v1`, `projekt_v2`.
-
-Hlavní výhody:
-
-- Automatizace: o verzování se stará Git.
-- Historie: každá změna je zaznamenána včetně autora a data.
-- Záloha a přístup odkudkoliv: po nahrání na GitHub nebo GitLab.
-- Větvení: nová funkce nebo oprava chyby bez zásahu do hlavní části projektu.
-- Spolupráce: více lidí pracuje na jednom projektu bez přepisování změn.
-<h2>1. Základní nastavení</h2>
 <h2>2. Zakládání repozitáře a commity</h2>
